@@ -7,7 +7,34 @@ Page({
   },
 
   onLoad() {
+    this.checkAgreement()
+  },
+
+  checkAgreement() {
+    const agreed = wx.getStorageSync('agreedToTerms')
+    if (!agreed) {
+      this.showAgreementDialog()
+    }
     this.getUserInfo()
+  },
+
+  showAgreementDialog() {
+    wx.showModal({
+      title: '用户协议与隐私政策',
+      content: '本工具仅用于亲友线下健康娱乐计分，严禁用于赌博、非法交易、违法违规活动。用户违规使用产生的所有后果，由用户自行承担，与开发者无关。',
+      confirmText: '同意',
+      cancelText: '不同意',
+      success: res => {
+        if (res.confirm) {
+          wx.setStorageSync('agreedToTerms', true)
+        } else {
+          wx.showToast({ title: '需要同意协议才能使用', icon: 'none' })
+          setTimeout(() => {
+            wx.exitMiniProgram()
+          }, 1500)
+        }
+      }
+    })
   },
 
   getUserInfo() {

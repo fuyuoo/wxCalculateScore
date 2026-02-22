@@ -83,3 +83,13 @@
   justify-content: space-between;
   margin-top: 40rpx;
 }
+
+.footer-disclaimer {
+  text-align: center;
+  padding: 40rpx;
+}
+
+.footer-disclaimer text {
+  font-size: 22rpx;
+  color: #999;
+}

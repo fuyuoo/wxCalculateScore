@@ -1,0 +1,201 @@
+.room-container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 20rpx;
+}
+
+.room-header {
+  background: white;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.room-code {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+}
+
+.disclaimer {
+  font-size: 22rpx;
+  color: #999;
+  display: block;
+  margin-top: 10rpx;
+}
+
+.members-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.member-card {
+  width: calc(50% - 10rpx);
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: #eee;
+}
+
+.nickname {
+  font-size: 28rpx;
+  margin-top: 10rpx;
+  color: #333;
+}
+
+.score {
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-top: 10rpx;
+}
+
+.score.positive {
+  color: #ff4d4f;
+}
+
+.score.negative {
+  color: #52c41a;
+}
+
+.settled-tag {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  font-size: 20rpx;
+  color: #999;
+  background: #f5f5f5;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.actions {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.btn-action {
+  flex: 1;
+  background: #1890ff;
+  color: white;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+.btn-danger {
+  background: #ff4d4f;
+}
+
+.btn-warning {
+  background: #faad14;
+}
+
+.bottom-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.btn-settle {
+  flex: 1;
+  background: #52c41a;
+  color: white;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+.btn-reset {
+  flex: 1;
+  background: #722ed1;
+  color: white;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+.footer {
+  text-align: center;
+}
+
+.btn-link {
+  background: transparent;
+  color: #1890ff;
+  font-size: 26rpx;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+}
+
+.modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  width: 80%;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  display: block;
+  text-align: center;
+}
+
+.selected-member {
+  display: block;
+  text-align: center;
+  color: #666;
+  margin: 20rpx 0;
+}
+
+.score-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.score-buttons button {
+  width: 120rpx;
+  font-size: 28rpx;
+}
+
+.input {
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  text-align: center;
+}

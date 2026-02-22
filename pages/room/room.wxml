@@ -1,0 +1,46 @@
+<view class="room-container">
+  <view class="room-header">
+    <text class="room-code">房间号: {{roomCode}}</text>
+    <text class="disclaimer">仅用于亲友线下健康娱乐</text>
+  </view>
+
+  <view class="members-list">
+    <view class="member-card" wx:for="{{members}}" wx:key="openid" bindtap="onMemberClick" data-openid="{{item.openid}}">
+      <image class="avatar" src="{{item.avatarUrl || '/assets/default-avatar.png'}}"></image>
+      <text class="nickname">{{item.nickName}}</text>
+      <text class="score {{item.score > 0 ? 'positive' : item.score < 0 ? 'negative' : ''}}">{{item.score > 0 ? '+' : ''}}{{item.score}}</text>
+      <text class="settled-tag" wx:if="{{item.isSettled}}">已结算</text>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="btn-action" bindtap="showScoreDialog" data-action="add">加分</button>
+    <button class="btn-action btn-danger" bindtap="showScoreDialog" data-action="subtract">减分</button>
+    <button class="btn-action btn-warning" bindtap="undoLastOperation">撤销</button>
+  </view>
+
+  <view class="bottom-actions">
+    <button class="btn-settle" bindtap="personalSettle">我已结算</button>
+    <button class="btn-reset" bindtap="resetGame">新开一局</button>
+  </view>
+
+  <view class="footer">
+    <button class="btn-link" bindtap="showLogs">查看操作日志</button>
+  </view>
+
+  <!-- 计分弹窗 -->
+  <view class="modal" wx:if="{{showScoreModal}}">
+    <view class="modal-mask" bindtap="hideScoreDialog"></view>
+    <view class="modal-content">
+      <text class="modal-title">选择分数</text>
+      <text class="selected-member">当前操作: {{selectedMember.nickName}}</text>
+      <view class="score-buttons">
+        <button wx:for="{{scoreOptions}}" wx:key="*this" bindtap="submitScore" data-score="{{item}}">
+          {{scoreAction === 'add' ? '+' : '-'}}{{item}}
+        </button>
+      </view>
+      <input class="input" type="number" placeholder="自定义分数" bindinput="onCustomScoreInput" />
+      <button class="btn-primary" bindtap="submitCustomScore">确认</button>
+    </view>
+  </view>
+</view>

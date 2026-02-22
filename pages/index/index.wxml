@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="header">
+    <text class="title">亲友娱乐计分</text>
+    <text class="subtitle">仅用于亲友线下健康娱乐，严禁用于赌博及非法活动</text>
+  </view>
+
+  <view class="actions">
+    <button class="btn-primary" bindtap="createRoom">创建房间</button>
+    <button class="btn-secondary" bindtap="showJoinDialog">加入房间</button>
+  </view>
+
+  <!-- 加入房间弹窗 -->
+  <view class="modal" wx:if="{{showJoinModal}}">
+    <view class="modal-mask" bindtap="hideJoinDialog"></view>
+    <view class="modal-content">
+      <text class="modal-title">输入房间号加入</text>
+      <input class="input" placeholder="请输入6位房间号" maxlength="6" bindinput="onRoomCodeInput" />
+      <view class="modal-actions">
+        <button bindtap="hideJoinDialog">取消</button>
+        <button class="btn-primary" bindtap="joinRoom">加入</button>
+      </view>
+    </view>
+  </view>
+</view>
